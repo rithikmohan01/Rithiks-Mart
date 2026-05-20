@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purchase Confirmed — Rithik's Mart</title>
+    <meta name="description" content="Thank you for your purchase at Rithik's Premium Mart." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Success Hero Section -->
+    <section class="max-w-3xl mx-auto px-4 py-16 sm:py-24 text-center">
+      <!-- Success Icon Circle -->
+      <div class="relative w-20 h-20 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto mb-6 scale-90 animate-bounce shadow-soft border border-gold/20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="animate-pulse"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+
+      <p class="text-[10px] text-gold uppercase tracking-[0.25em] font-semibold mb-2">Thank you for your trust</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">Order Confirmed!</h1>
+      <p class="text-xs sm:text-sm text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
+        Your order has been safely placed. We've sent a detailed confirmation invoice to your email address.
+      </p>
+
+      <!-- Main Receipt Card -->
+      <div id="receipt-card" class="bg-card border border-border rounded-2xl p-6 sm:p-8 mt-12 text-left shadow-md animate-fadeIn hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-border">
+          <div>
+            <p class="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Order ID</p>
+            <h3 id="receipt-id" class="text-sm font-extrabold text-foreground mt-1">RM-000000</h3>
+          </div>
+          <div class="sm:text-right">
+            <p class="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Placed On</p>
+            <h3 id="receipt-date" class="text-sm font-semibold text-foreground mt-1">May 20, 2026</h3>
+          </div>
+        </div>
+
+        <!-- Receipt items list -->
+        <div class="py-6 border-b border-border flex flex-col gap-4">
+          <h4 class="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-2">Purchased Items</h4>
+          <div id="receipt-items-list" class="flex flex-col gap-3.5">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Shipping & Payment info grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-b border-border text-xs">
+          <div>
+            <p class="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-2">Delivery Address</p>
+            <p id="receipt-address" class="font-medium text-foreground leading-relaxed">Loading Address...</p>
+          </div>
+          <div>
+            <p class="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-2">Payment Details</p>
+            <p id="receipt-payment" class="font-medium text-foreground">Loading Payment Method...</p>
+          </div>
+        </div>
+
+        <!-- Receipt financial summary -->
+        <div class="pt-6 flex flex-col gap-2.5 text-xs">
+          <div class="flex justify-between text-muted-foreground font-medium">
+            <span>Subtotal</span>
+            <span id="receipt-subtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-muted-foreground font-medium">
+            <span>GST (5%)</span>
+            <span id="receipt-tax">₹0</span>
+          </div>
+          <div class="flex justify-between text-muted-foreground font-medium">
+            <span>Shipping</span>
+            <span id="receipt-shipping">₹0</span>
+          </div>
+          <div id="receipt-discount-row" class="justify-between text-emerald-500 font-medium hidden">
+            <span>Coupon Discount</span>
+            <span id="receipt-discount">-₹0</span>
+          </div>
+          <div class="border-t border-dashed border-border my-2"></div>
+          <div class="flex justify-between font-bold text-sm">
+            <span>Paid Total</span>
+            <span id="receipt-total" class="text-gold text-base">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="shop.html" class="btn-premium w-full sm:w-auto">Continue Shopping</a>
+        <button onclick="window.print()" class="btn-premium-outline w-full sm:w-auto flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print Receipt
+        </button>
+      </div>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JS Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Local receipt controller -->
+    <script>
+      function populateReceipt() {
+        const orderData = localStorage.getItem("rithik_last_order");
+        const receiptCard = document.getElementById("receipt-card");
+
+        if (!orderData) {
+          // If no order data exists, redirect to shop
+          window.location.href = "shop.html";
+          return;
+        }
+
+        const order = JSON.parse(orderData);
+        receiptCard.classList.remove("hidden");
+
+        // Set IDs and details
+        document.getElementById("receipt-id").textContent = order.orderId;
+        document.getElementById("receipt-date").textContent = order.date;
+        document.getElementById("receipt-address").textContent = order.address;
+        document.getElementById("receipt-payment").textContent = order.payment;
+
+        // Set items
+        const list = document.getElementById("receipt-items-list");
+        list.innerHTML = "";
+        order.items.forEach(item => {
+          list.innerHTML += `
+            <div class="flex justify-between items-center gap-4 text-xs font-semibold">
+              <div class="flex items-center gap-2.5">
+                <span class="text-gold font-bold">x${item.quantity}</span>
+                <span class="text-foreground line-clamp-1">${item.name} ${item.color ? `(${item.color})` : ''} ${item.size ? `(${item.size})` : ''}</span>
+              </div>
+              <span class="text-muted-foreground whitespace-nowrap">₹${(item.price * item.quantity).toLocaleString("en-IN")}</span>
+            </div>
+          `;
+        });
+
+        // Set finances
+        document.getElementById("receipt-subtotal").textContent = `₹${order.subtotal.toLocaleString("en-IN")}`;
+        document.getElementById("receipt-tax").textContent = `₹${order.tax.toLocaleString("en-IN")}`;
+        document.getElementById("receipt-shipping").textContent = order.shipping === 0 ? "FREE" : `₹${order.shipping}`;
+        
+        if (order.discount && order.discount > 0) {
+          const discountEl = document.getElementById("receipt-discount");
+          const discountRow = document.getElementById("receipt-discount-row");
+          discountEl.textContent = `-₹${order.discount.toLocaleString("en-IN")}`;
+          discountRow.classList.remove("hidden");
+          discountRow.classList.add("flex");
+        }
+
+        document.getElementById("receipt-total").textContent = `₹${order.total.toLocaleString("en-IN")}`;
+      }
+
+      window.addEventListener("DOMContentLoaded", populateReceipt);
+    </script>
+  </body>
+</html>

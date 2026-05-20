@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Checkout — Rithik's Mart</title>
+    <meta name="description" content="Securely complete your purchase at Rithik's Premium Mart." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Page Title Header -->
+    <section class="border-b border-border bg-card py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Secure Transaction</p>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-foreground">Checkout</h1>
+      </div>
+    </section>
+
+    <!-- Main Checkout Container -->
+    <section class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div id="checkout-empty-state" class="hidden text-center py-20">
+        <div class="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-muted-foreground mx-auto mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        </div>
+        <h2 class="font-display text-xl font-bold">Your cart is empty</h2>
+        <p class="text-xs text-muted-foreground mt-1 max-w-xs mx-auto">Please add items to your cart before proceeding to checkout.</p>
+        <a href="shop.html" class="btn-premium mt-6">Continue Shopping</a>
+      </div>
+
+      <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Shipping & Payment Details (Left) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Shipping Form Panel -->
+          <div class="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h2 class="font-display text-lg font-bold mb-6 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/10 text-gold flex items-center justify-center text-xs">1</span>
+              Shipping & Delivery Information
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label for="fullName" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Full Name *</label>
+                <input type="text" id="fullName" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Email Address *</label>
+                <input type="email" id="email" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="phone" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Phone Number *</label>
+                <input type="tel" id="phone" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="address" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Street Address *</label>
+                <input type="text" id="address" required placeholder="House number, apartment, suite, block, etc." class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="city" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">City *</label>
+                <input type="text" id="city" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="state" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">State *</label>
+                <input type="text" id="state" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="zip" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Postal / ZIP Code *</label>
+                <input type="text" id="zip" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+              </div>
+
+              <div>
+                <label for="country" class="block text-xs font-semibold text-muted-foreground uppercase mb-2">Country *</label>
+                <select id="country" required class="w-full px-4 py-3 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium cursor-pointer">
+                  <option value="IN">India</option>
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="AE">United Arab Emirates</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Options Panel -->
+          <div class="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h2 class="font-display text-lg font-bold mb-6 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/10 text-gold flex items-center justify-center text-xs">2</span>
+              Delivery Method
+            </h2>
+
+            <div class="flex flex-col gap-3">
+              <label class="flex items-center justify-between p-4 rounded-xl border border-border hover:border-gold/50 cursor-pointer transition-colors relative" id="shipping-std-label">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="shipping-method" id="shipping-std" value="standard" checked onclick="updateShippingMethod('standard')" class="accent-gold h-4 w-4 cursor-pointer">
+                  <div>
+                    <span class="text-xs font-bold block">Standard Delivery</span>
+                    <span class="text-[10px] text-muted-foreground">3 to 5 business days delivery</span>
+                  </div>
+                </div>
+                <span id="shipping-std-price" class="text-xs font-bold">₹99</span>
+              </label>
+
+              <label class="flex items-center justify-between p-4 rounded-xl border border-border hover:border-gold/50 cursor-pointer transition-colors relative" id="shipping-exp-label">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="shipping-method" id="shipping-exp" value="express" onclick="updateShippingMethod('express')" class="accent-gold h-4 w-4 cursor-pointer">
+                  <div>
+                    <span class="text-xs font-bold block">Express Delivery</span>
+                    <span class="text-[10px] text-muted-foreground">1 to 2 business days expedited</span>
+                  </div>
+                </div>
+                <span class="text-xs font-bold">₹199</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Options Panel -->
+          <div class="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h2 class="font-display text-lg font-bold mb-6 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/10 text-gold flex items-center justify-center text-xs">3</span>
+              Payment Method
+            </h2>
+
+            <div class="flex flex-col gap-3">
+              <label class="flex items-start gap-3 p-4 rounded-xl border border-border hover:border-gold/50 cursor-pointer transition-colors">
+                <input type="radio" name="payment-method" id="payment-cod" value="cod" checked onclick="togglePaymentSection('cod')" class="accent-gold h-4 w-4 cursor-pointer mt-0.5">
+                <div>
+                  <span class="text-xs font-bold block">Cash on Delivery (COD)</span>
+                  <span class="text-[10px] text-muted-foreground">Pay with cash upon delivery of your items. No additional charges.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-4 rounded-xl border border-border hover:border-gold/50 cursor-pointer transition-colors">
+                <input type="radio" name="payment-method" id="payment-card" value="card" onclick="togglePaymentSection('card')" class="accent-gold h-4 w-4 cursor-pointer mt-0.5">
+                <div>
+                  <span class="text-xs font-bold block">Credit / Debit Card</span>
+                  <span class="text-[10px] text-muted-foreground">Pay securely online using credit card, debit card, or Rupay cards.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Card Inputs Container -->
+            <div id="card-inputs-panel" class="hidden border-t border-border mt-4 pt-4 flex flex-col gap-4 animate-fadeIn">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label for="cardNum" class="block text-[10px] font-bold text-muted-foreground uppercase mb-1.5">Card Number</label>
+                  <input type="text" id="cardNum" placeholder="e.g. 4321 8765 2468 1357" class="w-full px-4 py-2.5 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+                </div>
+
+                <div>
+                  <label for="cardExpiry" class="block text-[10px] font-bold text-muted-foreground uppercase mb-1.5">Expiration Date</label>
+                  <input type="text" id="cardExpiry" placeholder="MM/YY" class="w-full px-4 py-2.5 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+                </div>
+
+                <div>
+                  <label for="cardCvv" class="block text-[10px] font-bold text-muted-foreground uppercase mb-1.5">CVV Code</label>
+                  <input type="password" id="cardCvv" placeholder="***" max-length="3" class="w-full px-4 py-2.5 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold transition-colors font-medium">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary & CTA (Right) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+            <h3 class="font-display text-lg font-bold pb-4 border-b border-border">Order Summary</h3>
+
+            <!-- Cart list -->
+            <div id="checkout-cart-items" class="flex flex-col gap-4 max-h-60 overflow-y-auto pr-2">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Promo coupon code -->
+            <div class="border-t border-dashed border-border pt-4">
+              <div class="flex gap-2">
+                <input type="text" id="promo-code" placeholder="Promo / Gift Code" class="flex-1 px-4 py-2.5 text-xs rounded-full border border-border bg-muted/40 focus:outline-none focus:border-gold">
+                <button type="button" onclick="applyPromo()" class="px-4 py-2.5 rounded-full border border-border text-xs font-semibold hover:border-gold hover:text-gold transition-all">Apply</button>
+              </div>
+              <p id="promo-msg" class="text-[10px] text-emerald-500 font-medium mt-1.5 hidden">Code applied successfully!</p>
+            </div>
+
+            <!-- Dynamic prices summary -->
+            <div class="border-t border-border pt-4 flex flex-col gap-2.5 text-sm">
+              <div class="flex justify-between text-muted-foreground text-xs font-medium">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">₹0</span>
+              </div>
+              <div class="flex justify-between text-muted-foreground text-xs font-medium">
+                <span>GST (5%)</span>
+                <span id="checkout-tax">₹0</span>
+              </div>
+              <div class="flex justify-between text-muted-foreground text-xs font-medium">
+                <span>Shipping Cost</span>
+                <span id="checkout-shipping">₹0</span>
+              </div>
+              <div id="checkout-discount-row" class="justify-between text-emerald-500 text-xs font-medium hidden">
+                <span>Promotional Discount (10%)</span>
+                <span id="checkout-discount">-₹0</span>
+              </div>
+              <div class="border-t border-dashed border-border my-2"></div>
+              <div class="flex justify-between items-baseline font-bold text-base">
+                <span>Total Amount</span>
+                <span id="checkout-total" class="text-gold text-lg">₹0</span>
+              </div>
+            </div>
+
+            <!-- Checkout actions -->
+            <button type="submit" class="w-full py-4 rounded-full bg-charcoal text-white text-center text-sm font-semibold hover:bg-gold hover:text-charcoal shadow-soft transition-all duration-300 flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Place Safe Order
+            </button>
+            <p class="text-[10px] text-center text-muted-foreground mt-2 leading-relaxed">
+              Your transaction is fully encrypted by standard 256-bit SSL certificate security protocols.
+            </p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JS Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Local checkout controller -->
+    <script>
+      let selectedShippingType = "standard";
+      let activePromoPercent = 0;
+
+      function renderCheckout() {
+        const cart = getCart();
+        const emptyState = document.getElementById("checkout-empty-state");
+        const formState = document.getElementById("checkout-form");
+
+        if (cart.length === 0) {
+          emptyState.classList.remove("hidden");
+          formState.classList.add("hidden");
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+        formState.classList.remove("hidden");
+
+        // Render Cart Items
+        const itemsContainer = document.getElementById("checkout-cart-items");
+        itemsContainer.innerHTML = "";
+        cart.forEach(item => {
+          itemsContainer.innerHTML += `
+            <div class="flex items-center gap-4 py-2 border-b border-border/40 last:border-none animate-fadeIn">
+              <div class="w-12 h-14 rounded-lg bg-muted border border-border overflow-hidden flex-shrink-0">
+                <img src="${item.image}" class="w-full h-full object-cover" alt="">
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-xs font-semibold text-foreground line-clamp-1">${item.name}</h4>
+                <p class="text-[10px] text-muted-foreground mt-0.5">Qty: ${item.quantity} ${item.color ? `· ${item.color}` : ''} ${item.size ? `· ${item.size}` : ''}</p>
+              </div>
+              <span class="text-xs font-bold text-foreground">₹${(item.price * item.quantity).toLocaleString("en-IN")}</span>
+            </div>
+          `;
+        });
+
+        recalculateTotal();
+      }
+
+      function updateShippingMethod(type) {
+        selectedShippingType = type;
+        recalculateTotal();
+      }
+
+      function recalculateTotal() {
+        const summary = getCartSummary();
+        const subtotal = summary.subtotal;
+        const tax = summary.tax;
+        
+        // Shipping calculation logic
+        let shipping = 0;
+        if (subtotal > 0) {
+          if (selectedShippingType === "standard") {
+            shipping = subtotal > 999 ? 0 : 99;
+          } else {
+            shipping = 199; // Express
+          }
+        }
+
+        // Apply Free Shipping standard label updates
+        const stdPriceEl = document.getElementById("shipping-std-price");
+        if (stdPriceEl) {
+          stdPriceEl.textContent = subtotal > 999 ? "FREE" : "₹99";
+        }
+
+        // Apply Promo discount calculation
+        let discount = 0;
+        const discountRow = document.getElementById("checkout-discount-row");
+        const discountEl = document.getElementById("checkout-discount");
+        if (activePromoPercent > 0) {
+          discount = Math.round(subtotal * activePromoPercent);
+          discountEl.textContent = `-₹${discount.toLocaleString("en-IN")}`;
+          discountRow.classList.remove("hidden");
+          discountRow.classList.add("flex");
+        } else {
+          discountRow.classList.remove("flex");
+          discountRow.classList.add("hidden");
+        }
+
+        const grandTotal = Math.max(0, subtotal + tax + shipping - discount);
+
+        // Update UI Summary Elements
+        document.getElementById("checkout-subtotal").textContent = `₹${subtotal.toLocaleString("en-IN")}`;
+        document.getElementById("checkout-tax").textContent = `₹${tax.toLocaleString("en-IN")}`;
+        document.getElementById("checkout-shipping").textContent = shipping === 0 ? "FREE" : `₹${shipping}`;
+        document.getElementById("checkout-total").textContent = `₹${grandTotal.toLocaleString("en-IN")}`;
+      }
+
+      function applyPromo() {
+        const promoInput = document.getElementById("promo-code");
+        const msg = document.getElementById("promo-msg");
+        const code = promoInput.value.trim().toUpperCase();
+
+        if (code === "RITHIK10" || code === "WELCOME10") {
+          activePromoPercent = 0.10; // 10% discount
+          msg.textContent = "Promo applied: 10% Discount!";
+          msg.className = "text-[10px] text-emerald-500 font-medium mt-1.5";
+          msg.classList.remove("hidden");
+          recalculateTotal();
+          showToast("Coupon discount applied!");
+        } else {
+          activePromoPercent = 0;
+          msg.textContent = "Invalid discount coupon code.";
+          msg.className = "text-[10px] text-rose-500 font-medium mt-1.5";
+          msg.classList.remove("hidden");
+          recalculateTotal();
+        }
+      }
+
+      function togglePaymentSection(method) {
+        const panel = document.getElementById("card-inputs-panel");
+        const cardNum = document.getElementById("cardNum");
+        const cardExpiry = document.getElementById("cardExpiry");
+        const cardCvv = document.getElementById("cardCvv");
+
+        if (method === "card") {
+          panel.classList.remove("hidden");
+          cardNum.required = true;
+          cardExpiry.required = true;
+          cardCvv.required = true;
+        } else {
+          panel.classList.add("hidden");
+          cardNum.required = false;
+          cardExpiry.required = false;
+          cardCvv.required = false;
+        }
+      }
+
+      function handlePlaceOrder(e) {
+        e.preventDefault();
+        
+        const summary = getCartSummary();
+        const subtotal = summary.subtotal;
+        const tax = summary.tax;
+        
+        let shipping = 0;
+        if (selectedShippingType === "standard") {
+          shipping = subtotal > 999 ? 0 : 99;
+        } else {
+          shipping = 199;
+        }
+
+        let discount = 0;
+        if (activePromoPercent > 0) {
+          discount = Math.round(subtotal * activePromoPercent);
+        }
+        
+        const grandTotal = Math.max(0, subtotal + tax + shipping - discount);
+
+        const orderInfo = {
+          orderId: "RM-" + Math.floor(100000 + Math.random() * 900000),
+          date: new Date().toLocaleDateString("en-IN", { year: 'numeric', month: 'long', day: 'numeric' }),
+          name: document.getElementById("fullName").value,
+          email: document.getElementById("email").value,
+          phone: document.getElementById("phone").value,
+          address: document.getElementById("address").value + ", " + document.getElementById("city").value + ", " + document.getElementById("state").value + " - " + document.getElementById("zip").value,
+          payment: document.querySelector('input[name="payment-method"]:checked').value === "cod" ? "Cash on Delivery" : "Credit Card Payment",
+          subtotal: subtotal,
+          tax: tax,
+          shipping: shipping,
+          discount: discount,
+          total: grandTotal,
+          items: getCart()
+        };
+
+        // Save order details to localStorage to show on order-success page
+        localStorage.setItem("rithik_last_order", JSON.stringify(orderInfo));
+
+        // Clear user cart
+        clearCart();
+
+        // Redirect to order success page
+        window.location.href = "order-success.html";
+      }
+
+      window.addEventListener("DOMContentLoaded", renderCheckout);
+    </script>
+  </body>
+</html>

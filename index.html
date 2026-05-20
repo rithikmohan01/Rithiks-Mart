@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rithik's Mart — Considered goods, beautifully made</title>
+    <meta name="description" content="Premium curated marketplace for electronics, fashion, home, beauty and more." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative bg-charcoal text-white overflow-hidden py-24 sm:py-32">
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80" alt="Hero background" class="w-full h-full object-cover opacity-35 object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-transparent"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-xl animate-fadeIn">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-4">Curated Excellence · Indian Craft</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            Considered goods,<br/>beautifully made.
+          </h1>
+          <p class="mt-6 text-sm sm:text-base text-gray-300 leading-relaxed">
+            Shop premium electronics, heritage fashion, minimalist home accessories, and natural botanic beauty tailored for a modern, refined life.
+          </p>
+          <div class="mt-10 flex gap-4">
+            <a href="shop.html" class="btn-premium">Explore Catalog</a>
+            <a href="shop.html?category=fashion" class="btn-premium-outline !border-white/20 !text-white hover:!border-gold hover:!text-gold">Autumn Collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Features Bar -->
+    <section class="border-y border-border bg-card">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider">Free Shipping</h4>
+            <p class="text-[10px] text-muted-foreground mt-0.5">Orders above ₹999</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider">Secure Checkout</h4>
+            <p class="text-[10px] text-muted-foreground mt-0.5">256-bit SSL encryption</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider">Easy Returns</h4>
+            <p class="text-[10px] text-muted-foreground mt-0.5">30-day return policy</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-gold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider">Curated Quality</h4>
+            <p class="text-[10px] text-muted-foreground mt-0.5">Only high-end craftsmanship</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Shop By Collection</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Featured categories</h2>
+        </div>
+        <a href="shop.html" class="text-xs font-bold text-gold hover:underline underline-offset-4">Explore All &rarr;</a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Dynanmic categories injected via script or pre-rendered -->
+        <a href="shop.html?category=electronics" class="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-border bg-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Electronics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex flex-col justify-end p-5">
+            <h3 class="text-white font-display text-lg font-bold">Electronics</h3>
+            <span class="text-gold text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Explore Category &rarr;</span>
+          </div>
+        </a>
+        <a href="shop.html?category=fashion" class="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-border bg-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80" alt="Fashion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex flex-col justify-end p-5">
+            <h3 class="text-white font-display text-lg font-bold">Fashion</h3>
+            <span class="text-gold text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Explore Category &rarr;</span>
+          </div>
+        </a>
+        <a href="shop.html?category=home-kitchen" class="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-border bg-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" alt="Home & Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex flex-col justify-end p-5">
+            <h3 class="text-white font-display text-lg font-bold">Home & Kitchen</h3>
+            <span class="text-gold text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Explore Category &rarr;</span>
+          </div>
+        </a>
+        <a href="shop.html?category=beauty" class="group relative rounded-2xl overflow-hidden aspect-[4/5] border border-border bg-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80" alt="Beauty" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex flex-col justify-end p-5">
+            <h3 class="text-white font-display text-lg font-bold">Beauty</h3>
+            <span class="text-gold text-[10px] mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Explore Category &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Most Loved</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Trending Now</h2>
+        </div>
+      </div>
+      <div id="trending-container" class="product-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Split Banner Campaign -->
+    <section class="bg-charcoal text-white my-16 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="relative overflow-hidden rounded-2xl aspect-[16/9] md:aspect-auto md:h-80 border border-white/5">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform" alt="">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent p-8 flex flex-col justify-end">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">Fashion · Autumn</p>
+            <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold">Heritage Outerwear</h3>
+            <a href="shop.html?category=fashion" class="mt-4 text-xs font-semibold underline underline-offset-4 hover:text-gold transition-colors">Shop collection &rarr;</a>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl aspect-[16/9] md:aspect-auto md:h-80 border border-white/5">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-75" alt="">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent p-8 flex flex-col justify-end">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold">Home · Curated</p>
+            <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold">The Home Edit</h3>
+            <a href="shop.html?category=home-kitchen" class="mt-4 text-xs font-semibold underline underline-offset-4 hover:text-gold transition-colors">Explore pieces &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's Special Deals -->
+    <section class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Limited Offers</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Today's Deals</h2>
+        </div>
+      </div>
+      <div id="deals-container" class="product-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Top Pick Best Sellers -->
+    <section class="border-t border-border bg-muted/20 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Customer Favorites</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Best Sellers</h2>
+          </div>
+        </div>
+        <div id="bestsellers-container" class="product-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JavaScript Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Local dynamic page population -->
+    <script>
+      // Function to render grids on Homepage
+      function populateHomepage() {
+        const trendingGrid = document.getElementById("trending-container");
+        const dealsGrid = document.getElementById("deals-container");
+        const bestsellersGrid = document.getElementById("bestsellers-container");
+
+        // Helper to output single product card
+        const createProductCard = (p) => {
+          const inWish = isInWishlist(p.id);
+          return `
+            <div class="card-premium group flex flex-col relative animate-fadeIn">
+              <!-- Wishlist toggle -->
+              <button onclick="toggleWishlist('${p.id}'); this.querySelector('svg').classList.toggle('text-rose-500'); this.querySelector('svg').classList.toggle('fill-rose-500')" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-card/80 backdrop-blur border border-border flex items-center justify-center text-muted-foreground hover:text-rose-500 transition-colors shadow-sm" aria-label="Add to Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" class="${inWish ? 'text-rose-500 fill-rose-500' : ''}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+
+              <!-- Image container -->
+              <a href="product.html?slug=${p.slug}" class="block aspect-[4/5] bg-muted overflow-hidden relative border-b border-border">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                ${p.discount ? `<span class="absolute bottom-4 left-4 text-[9px] font-bold tracking-wider uppercase bg-gold text-charcoal px-2.5 py-1 rounded-full">${p.discount}</span>` : ""}
+              </a>
+
+              <!-- Info details -->
+              <div class="p-4 flex-1 flex flex-col justify-between bg-card">
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">${p.categoryName}</p>
+                  <h3 class="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 mt-1">
+                    <a href="product.html?slug=${p.slug}" class="hover:text-gold transition-colors">${p.name}</a>
+                  </h3>
+                  <!-- Rating row -->
+                  <div class="flex items-center gap-1 mt-1 text-gold">
+                    <span class="text-xs font-semibold">${p.rating}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span class="text-[10px] text-muted-foreground font-sans font-medium">(${p.reviewsCount})</span>
+                  </div>
+                </div>
+                <!-- Price & button -->
+                <div class="flex items-center justify-between mt-4 pt-2 border-t border-border/50">
+                  <div class="flex flex-col">
+                    <span class="text-xs sm:text-sm font-bold text-foreground">₹${p.price.toLocaleString("en-IN")}</span>
+                    ${p.originalPrice ? `<span class="text-[10px] text-muted-foreground line-through">₹${p.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+                  </div>
+                  <button onclick="addToCart('${p.id}')" class="w-8 h-8 rounded-full bg-charcoal text-white hover:bg-gold hover:text-charcoal flex items-center justify-center shadow-soft transition-all duration-300" aria-label="Add to Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        };
+
+        // Render sections
+        if (trendingGrid) {
+          trendingGrid.innerHTML = getTrendingProducts().map(createProductCard).join("");
+        }
+        if (dealsGrid) {
+          dealsGrid.innerHTML = getDeals().map(createProductCard).join("");
+        }
+        if (bestsellersGrid) {
+          bestsellersGrid.innerHTML = getBestSellers().map(createProductCard).join("");
+        }
+      }
+
+      // Initialize homepage elements
+      window.addEventListener("DOMContentLoaded", populateHomepage);
+    </script>
+  </body>
+</html>

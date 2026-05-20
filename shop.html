@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Premium Catalog — Rithik's Mart</title>
+    <meta name="description" content="Shop the finest curated collection of premium accessories, beauty, fashion, and home goods." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Page Title Header -->
+    <section class="border-b border-border bg-card py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Rithik's Premium Mart</p>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-foreground">Explore Catalog</h1>
+      </div>
+    </section>
+
+    <!-- Shop Content Container -->
+    <section class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row gap-8">
+        
+        <!-- Sticky Sidebar Filter (Desktop) -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+          <div class="filter-sticky flex flex-col gap-8 bg-card border border-border rounded-2xl p-6 shadow-sm">
+            <!-- Sidebar Header -->
+            <div class="flex items-center justify-between border-b border-border pb-4">
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider">Filters</h3>
+              <button onclick="clearAllFilters()" class="text-[10px] font-semibold text-gold hover:underline">Clear All</button>
+            </div>
+
+            <!-- Categories Checklist -->
+            <div>
+              <h4 class="text-xs font-bold font-display uppercase tracking-wider mb-3">Categories</h4>
+              <div class="flex flex-col gap-2.5" id="category-filter-list">
+                <!-- Dynamically generated -->
+              </div>
+            </div>
+
+            <!-- Price Filter Range -->
+            <div>
+              <h4 class="text-xs font-bold font-display uppercase tracking-wider mb-3">Max Price</h4>
+              <input type="range" id="price-range" min="1000" max="25000" step="500" value="25000" class="w-full accent-gold bg-muted rounded-lg appearance-none h-1.5 cursor-pointer">
+              <div class="flex justify-between text-[10px] text-muted-foreground mt-2 font-medium">
+                <span>₹1,000</span>
+                <span id="price-range-label" class="font-bold text-foreground bg-gold-light border border-gold/20 px-2 py-0.5 rounded">₹25,000</span>
+              </div>
+            </div>
+
+            <!-- Sort By Selector -->
+            <div>
+              <h4 class="text-xs font-bold font-display uppercase tracking-wider mb-3">Sort By</h4>
+              <select id="sort-selector" class="w-full px-4 py-2.5 text-xs rounded-xl border border-border bg-card focus:outline-none focus:border-gold cursor-pointer font-medium">
+                <option value="popularity">Popularity</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+              </select>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid & Search Controls (Right side) -->
+        <main class="flex-1">
+          <!-- Top Toolbar bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <p class="text-xs text-muted-foreground font-semibold"><span id="product-count-label">0</span> products found</p>
+            
+            <!-- Live Inline Search input -->
+            <div class="relative w-full sm:w-64">
+              <input type="text" id="shop-inline-search" placeholder="Search catalog..." class="w-full pl-10 pr-4 py-2 text-xs rounded-full border border-border bg-card focus:outline-none focus:border-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+          </div>
+
+          <!-- Active Filter tag row -->
+          <div id="active-tags-row" class="flex flex-wrap gap-2 mb-6">
+            <!-- Dynamic tags -->
+          </div>
+
+          <!-- Product Grid -->
+          <div id="shop-product-grid" class="product-grid min-h-[400px]">
+            <!-- Dynamic product cards -->
+          </div>
+        </main>
+
+      </div>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JS Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Dynamic catalog controller script -->
+    <script>
+      // Filter values state
+      let activeCategory = null;
+      let maxPrice = 25000;
+      let searchQuery = "";
+      let sortBy = "popularity";
+
+      // Initialize Category filters in sidebar
+      function buildCategoryFilters() {
+        const container = document.getElementById("category-filter-list");
+        container.innerHTML = `
+          <button onclick="selectCategory(null)" class="flex justify-between items-center text-xs py-1.5 hover:text-gold text-left font-medium ${activeCategory === null ? 'text-gold font-bold' : 'text-muted-foreground'}">
+            <span>All Categories</span>
+          </button>
+        `;
+        
+        CATEGORIES.forEach(cat => {
+          const count = PRODUCTS.filter(p => p.category === cat.slug).length;
+          container.innerHTML += `
+            <button onclick="selectCategory('${cat.slug}')" class="flex justify-between items-center text-xs py-1.5 hover:text-gold text-left font-medium ${activeCategory === cat.slug ? 'text-gold font-bold' : 'text-muted-foreground'}">
+              <span>${cat.name}</span>
+              <span class="text-[10px] text-muted-foreground/60 font-sans font-normal">(${count})</span>
+            </button>
+          `;
+        });
+      }
+
+      // Handler for category choice
+      function selectCategory(catSlug) {
+        activeCategory = catSlug;
+        buildCategoryFilters();
+        applyFilters();
+      }
+
+      // Handler for Price Range
+      const rangeInput = document.getElementById("price-range");
+      const rangeLabel = document.getElementById("price-range-label");
+      if (rangeInput && rangeLabel) {
+        rangeInput.addEventListener("input", (e) => {
+          maxPrice = parseInt(e.target.value);
+          rangeLabel.textContent = `₹${maxPrice.toLocaleString("en-IN")}`;
+          applyFilters();
+        });
+      }
+
+      // Handler for Sorting
+      const sortSelect = document.getElementById("sort-selector");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          sortBy = e.target.value;
+          applyFilters();
+        });
+      }
+
+      // Inline search bar inside the page
+      const inlineSearch = document.getElementById("shop-inline-search");
+      if (inlineSearch) {
+        inlineSearch.addEventListener("input", (e) => {
+          searchQuery = e.target.value.trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      // Clear filters
+      function clearAllFilters() {
+        activeCategory = null;
+        maxPrice = 25000;
+        searchQuery = "";
+        sortBy = "popularity";
+
+        if (rangeInput) rangeInput.value = 25000;
+        if (rangeLabel) rangeLabel.textContent = "₹25,000";
+        if (sortSelect) sortSelect.value = "popularity";
+        if (inlineSearch) inlineSearch.value = "";
+
+        buildCategoryFilters();
+        applyFilters();
+      }
+
+      // Main filter computation & render
+      function applyFilters() {
+        let filtered = [...PRODUCTS];
+
+        // 1. Filter by category
+        if (activeCategory) {
+          filtered = filtered.filter(p => p.category === activeCategory);
+        }
+
+        // 2. Filter by max price
+        filtered = filtered.filter(p => p.price <= maxPrice);
+
+        // 3. Filter by search query
+        if (searchQuery) {
+          filtered = filtered.filter(p => 
+            p.name.toLowerCase().includes(searchQuery) ||
+            p.description.toLowerCase().includes(searchQuery) ||
+            p.categoryName.toLowerCase().includes(searchQuery)
+          );
+        }
+
+        // 4. Sort catalog
+        if (sortBy === "price-low") {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (sortBy === "price-high") {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (sortBy === "rating") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        } else {
+          // default popularity: trending first, then rating
+          filtered.sort((a, b) => (b.trending ? 1 : 0) - (a.trending ? 1 : 0) || b.rating - a.rating);
+        }
+
+        // 5. Update counts
+        document.getElementById("product-count-label").textContent = filtered.length;
+
+        // 6. Update Active tags row
+        renderActiveTags();
+
+        // 7. Render products grid
+        renderProductGrid(filtered);
+      }
+
+      function renderActiveTags() {
+        const container = document.getElementById("active-tags-row");
+        container.innerHTML = "";
+
+        if (activeCategory) {
+          const cat = CATEGORIES.find(c => c.slug === activeCategory);
+          container.innerHTML += `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-muted border border-border text-[10px] font-semibold rounded-full uppercase">
+              Category: ${cat.name}
+              <button onclick="selectCategory(null)" class="text-muted-foreground hover:text-foreground">&times;</button>
+            </span>
+          `;
+        }
+
+        if (maxPrice < 25000) {
+          container.innerHTML += `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-muted border border-border text-[10px] font-semibold rounded-full uppercase">
+              Under ₹${maxPrice.toLocaleString("en-IN")}
+              <button onclick="resetPriceFilter()" class="text-muted-foreground hover:text-foreground">&times;</button>
+            </span>
+          `;
+        }
+
+        if (searchQuery) {
+          container.innerHTML += `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-muted border border-border text-[10px] font-semibold rounded-full uppercase">
+              Search: "${searchQuery}"
+              <button onclick="resetSearchFilter()" class="text-muted-foreground hover:text-foreground">&times;</button>
+            </span>
+          `;
+        }
+      }
+
+      function resetPriceFilter() {
+        maxPrice = 25000;
+        if (rangeInput) rangeInput.value = 25000;
+        if (rangeLabel) rangeLabel.textContent = "₹25,000";
+        applyFilters();
+      }
+
+      function resetSearchFilter() {
+        searchQuery = "";
+        if (inlineSearch) inlineSearch.value = "";
+        applyFilters();
+      }
+
+      // Render product list dynamically
+      function renderProductGrid(products) {
+        const container = document.getElementById("shop-product-grid");
+        if (products.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-muted-foreground mb-4"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <h4 class="font-display font-semibold text-base">No products match your filters</h4>
+              <p class="text-xs text-muted-foreground mt-1 max-w-xs">Try clearing some of your search parameters or select a different category.</p>
+              <button onclick="clearAllFilters()" class="mt-4 text-xs font-semibold px-4 py-2 bg-charcoal text-white rounded-full hover:bg-gold hover:text-charcoal transition-all">Clear Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = products.map(p => {
+          const inWish = isInWishlist(p.id);
+          return `
+            <div class="card-premium group flex flex-col relative animate-fadeIn">
+              <!-- Wishlist toggle -->
+              <button onclick="toggleWishlist('${p.id}'); this.querySelector('svg').classList.toggle('text-rose-500'); this.querySelector('svg').classList.toggle('fill-rose-500')" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-card/80 backdrop-blur border border-border flex items-center justify-center text-muted-foreground hover:text-rose-500 transition-colors shadow-sm" aria-label="Add to Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" class="${inWish ? 'text-rose-500 fill-rose-500' : ''}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+
+              <!-- Image container -->
+              <a href="product.html?slug=${p.slug}" class="block aspect-[4/5] bg-muted overflow-hidden relative border-b border-border">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                ${p.discount ? `<span class="absolute bottom-4 left-4 text-[9px] font-bold tracking-wider uppercase bg-gold text-charcoal px-2.5 py-1 rounded-full">${p.discount}</span>` : ""}
+              </a>
+
+              <!-- Info details -->
+              <div class="p-4 flex-1 flex flex-col justify-between bg-card">
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">${p.categoryName}</p>
+                  <h3 class="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 mt-1">
+                    <a href="product.html?slug=${p.slug}" class="hover:text-gold transition-colors">${p.name}</a>
+                  </h3>
+                  <!-- Rating row -->
+                  <div class="flex items-center gap-1 mt-1 text-gold">
+                    <span class="text-xs font-semibold">${p.rating}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span class="text-[10px] text-muted-foreground font-sans font-medium">(${p.reviewsCount})</span>
+                  </div>
+                </div>
+                <!-- Price & button -->
+                <div class="flex items-center justify-between mt-4 pt-2 border-t border-border/50">
+                  <div class="flex flex-col">
+                    <span class="text-xs sm:text-sm font-bold text-foreground">₹${p.price.toLocaleString("en-IN")}</span>
+                    ${p.originalPrice ? `<span class="text-[10px] text-muted-foreground line-through">₹${p.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+                  </div>
+                  <button onclick="addToCart('${p.id}')" class="w-8 h-8 rounded-full bg-charcoal text-white hover:bg-gold hover:text-charcoal flex items-center justify-center shadow-soft transition-all duration-300" aria-label="Add to Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Check URL parameters on load for searches/categories
+      window.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        
+        const catParam = params.get("category");
+        if (catParam) {
+          activeCategory = catParam;
+        }
+
+        const searchParam = params.get("search");
+        if (searchParam) {
+          searchQuery = searchParam.toLowerCase();
+          if (inlineSearch) inlineSearch.value = searchParam;
+        }
+
+        buildCategoryFilters();
+        applyFilters();
+      });
+    </script>
+  </body>
+</html>

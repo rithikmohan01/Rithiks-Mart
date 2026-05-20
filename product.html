@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details — Rithik's Mart</title>
+    <meta name="description" content="View product specifications, details, ratings, and purchase at Rithik's Premium Mart." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Main Detail Section -->
+    <section class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-muted-foreground mb-8">
+        <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+        <span>&rarr;</span>
+        <a href="shop.html" class="hover:text-gold transition-colors">Catalog</a>
+        <span>&rarr;</span>
+        <a id="breadcrumb-category" href="#" class="hover:text-gold transition-colors font-medium">Category</a>
+        <span>&rarr;</span>
+        <span id="breadcrumb-title" class="text-foreground font-semibold">Product Name</span>
+      </nav>
+
+      <!-- Details Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start" id="product-detail-container">
+        <!-- Image Gallery (Left) -->
+        <div class="flex flex-col gap-4">
+          <div class="aspect-[4/5] bg-muted rounded-2xl overflow-hidden border border-border">
+            <img id="main-product-img" src="" alt="" class="w-full h-full object-cover">
+          </div>
+          <!-- Thumbnails Row -->
+          <div id="product-thumbnails" class="flex gap-3 overflow-x-auto pb-2">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- Product Specs & Purchases (Right) -->
+        <div class="flex flex-col">
+          <p id="detail-category" class="text-xs uppercase tracking-widest text-gold font-bold mb-2">Category</p>
+          <h1 id="detail-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-foreground">Loading Product...</h1>
+          
+          <!-- Rating row -->
+          <div class="flex items-center gap-2 mt-3 text-gold">
+            <div class="flex items-center gap-1">
+              <span id="detail-rating-score" class="text-sm font-semibold">4.8</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <span class="text-xs text-muted-foreground font-medium">|</span>
+            <span id="detail-reviews-count" class="text-xs text-muted-foreground font-medium">120 reviews</span>
+          </div>
+
+          <!-- Price section -->
+          <div class="flex items-baseline gap-3 mt-6">
+            <span id="detail-price" class="text-2xl font-extrabold text-foreground">₹0</span>
+            <span id="detail-original-price" class="text-sm text-muted-foreground line-through hidden">₹0</span>
+            <span id="detail-discount" class="text-[9px] font-bold uppercase tracking-wider bg-gold text-charcoal px-2.5 py-1 rounded-full hidden">OFF</span>
+          </div>
+
+          <!-- Divider -->
+          <div class="border-t border-border my-6"></div>
+
+          <!-- Description -->
+          <p id="detail-description" class="text-sm text-muted-foreground leading-relaxed">
+            Product description details.
+          </p>
+
+          <!-- Choices: Colors -->
+          <div id="color-choice-section" class="mt-6 hidden">
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider text-foreground mb-3">Select Color: <span id="selected-color-label" class="font-normal text-muted-foreground ml-1"></span></h4>
+            <div class="flex gap-2.5" id="color-bubbles-container">
+              <!-- Rendered dynamic colors -->
+            </div>
+          </div>
+
+          <!-- Choices: Sizes -->
+          <div id="size-choice-section" class="mt-6 hidden">
+            <h4 class="text-xs font-bold font-display uppercase tracking-wider text-foreground mb-3">Select Size: <span id="selected-size-label" class="font-normal text-muted-foreground ml-1"></span></h4>
+            <div class="grid grid-cols-4 gap-2" id="size-grid-container">
+              <!-- Rendered dynamic sizes -->
+            </div>
+          </div>
+
+          <!-- Purchase buttons row -->
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center">
+            <!-- Quantity adjustment -->
+            <div class="flex items-center border border-border rounded-full bg-muted/40 h-12 px-4 flex-shrink-0">
+              <button onclick="adjustDetailQty(-1)" class="w-8 h-full flex items-center justify-center font-bold hover:text-gold transition-colors text-sm">-</button>
+              <input type="text" id="detail-qty-input" value="1" readonly class="w-10 h-full bg-transparent text-center font-semibold text-sm focus:outline-none pointer-events-none">
+              <button onclick="adjustDetailQty(1)" class="w-8 h-full flex items-center justify-center font-bold hover:text-gold transition-colors text-sm">+</button>
+            </div>
+            
+            <!-- Actions -->
+            <button id="add-to-cart-btn" class="flex-1 w-full h-12 rounded-full bg-charcoal text-white font-semibold text-sm hover:bg-gold hover:text-charcoal shadow-soft transition-all duration-300 flex items-center justify-center">
+              Add to Cart
+            </button>
+
+            <!-- Wishlist -->
+            <button id="wishlist-detail-btn" class="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-rose-500 hover:border-rose-200 transition-all flex-shrink-0 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Checklist -->
+      <div class="border-t border-border mt-16 pt-16">
+        <h3 class="font-display text-xl font-bold mb-6">Key Specifications</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="detail-features-container">
+          <!-- Dynamic features checklist -->
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="border-t border-border mt-16 pt-16">
+        <h3 class="font-display text-xl font-bold mb-8">Related Products</h3>
+        <div id="related-products-grid" class="product-grid">
+          <!-- Dynamic related items -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JS Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Dynamic details control logic -->
+    <script>
+      let currentProduct = null;
+      let selectedColor = null;
+      let selectedSize = null;
+      let detailQty = 1;
+
+      // URL parameters reader
+      function loadProductDetails() {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("slug");
+        
+        if (!slug) {
+          showProductNotFound();
+          return;
+        }
+
+        currentProduct = getProductBySlug(slug);
+        if (!currentProduct) {
+          showProductNotFound();
+          return;
+        }
+
+        // 1. Title/Meta
+        document.title = `${currentProduct.name} — Rithik's Mart`;
+        document.getElementById("breadcrumb-category").textContent = currentProduct.categoryName;
+        document.getElementById("breadcrumb-category").href = `shop.html?category=${currentProduct.category}`;
+        document.getElementById("breadcrumb-title").textContent = currentProduct.name;
+        
+        document.getElementById("detail-category").textContent = currentProduct.categoryName;
+        document.getElementById("detail-title").textContent = currentProduct.name;
+
+        // 2. Ratings
+        document.getElementById("detail-rating-score").textContent = currentProduct.rating;
+        document.getElementById("detail-reviews-count").textContent = `${currentProduct.reviewsCount} verified reviews`;
+
+        // 3. Price details
+        document.getElementById("detail-price").textContent = `₹${currentProduct.price.toLocaleString("en-IN")}`;
+        if (currentProduct.originalPrice) {
+          document.getElementById("detail-original-price").textContent = `₹${currentProduct.originalPrice.toLocaleString("en-IN")}`;
+          document.getElementById("detail-original-price").classList.remove("hidden");
+        }
+        if (currentProduct.discount) {
+          document.getElementById("detail-discount").textContent = currentProduct.discount;
+          document.getElementById("detail-discount").classList.remove("hidden");
+        }
+
+        // 4. Description
+        document.getElementById("detail-description").textContent = currentProduct.description;
+
+        // 5. Image & thumbnails
+        const mainImg = document.getElementById("main-product-img");
+        mainImg.src = currentProduct.image;
+        mainImg.alt = currentProduct.name;
+
+        const thumbContainer = document.getElementById("product-thumbnails");
+        thumbContainer.innerHTML = "";
+        
+        // Combine single image or dynamic array of images
+        const gallery = currentProduct.images || [currentProduct.image];
+        gallery.forEach((imgUrl, i) => {
+          const btn = document.createElement("button");
+          btn.className = `w-14 h-16 rounded-lg overflow-hidden border-2 flex-shrink-0 bg-muted hover:border-gold transition-colors ${i === 0 ? 'border-gold' : 'border-border'}`;
+          btn.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover">`;
+          btn.addEventListener("click", () => {
+            // Update active state
+            document.querySelectorAll("#product-thumbnails button").forEach(b => b.classList.replace("border-gold", "border-border"));
+            btn.classList.replace("border-border", "border-gold");
+            mainImg.src = imgUrl;
+          });
+          thumbContainer.appendChild(btn);
+        });
+
+        // 6. Colors Selector
+        if (currentProduct.colors && currentProduct.colors.length > 0) {
+          document.getElementById("color-choice-section").classList.remove("hidden");
+          const bubbles = document.getElementById("color-bubbles-container");
+          bubbles.innerHTML = "";
+          
+          currentProduct.colors.forEach((col, i) => {
+            const btn = document.createElement("button");
+            btn.className = `w-7 h-7 rounded-full border flex items-center justify-center transition-all ${i === 0 ? 'ring-2 ring-gold ring-offset-2 scale-105 border-transparent' : 'border-border hover:scale-105'}`;
+            btn.style.backgroundColor = col.hex;
+            btn.setAttribute("title", col.name);
+            btn.addEventListener("click", () => {
+              document.querySelectorAll("#color-bubbles-container button").forEach(b => b.classList.remove("ring-2", "ring-gold", "ring-offset-2", "scale-105", "border-transparent"));
+              btn.classList.add("ring-2", "ring-gold", "ring-offset-2", "scale-105", "border-transparent");
+              selectedColor = col.name;
+              document.getElementById("selected-color-label").textContent = col.name;
+            });
+            bubbles.appendChild(btn);
+            if (i === 0) {
+              selectedColor = col.name;
+              document.getElementById("selected-color-label").textContent = col.name;
+            }
+          });
+        }
+
+        // 7. Sizes Selector
+        if (currentProduct.sizes && currentProduct.sizes.length > 0) {
+          document.getElementById("size-choice-section").classList.remove("hidden");
+          const grid = document.getElementById("size-grid-container");
+          grid.innerHTML = "";
+          
+          currentProduct.sizes.forEach((sz, i) => {
+            const btn = document.createElement("button");
+            btn.className = `py-2 rounded-xl text-xs font-semibold border flex items-center justify-center transition-all ${i === 0 ? 'bg-charcoal text-white border-transparent' : 'border-border bg-card hover:border-gold'}`;
+            btn.textContent = sz;
+            btn.addEventListener("click", () => {
+              document.querySelectorAll("#size-grid-container button").forEach(b => {
+                b.classList.remove("bg-charcoal", "text-white", "border-transparent");
+                b.classList.add("border-border", "bg-card");
+              });
+              btn.classList.remove("border-border", "bg-card");
+              btn.classList.add("bg-charcoal", "text-white", "border-transparent");
+              selectedSize = sz;
+              document.getElementById("selected-size-label").textContent = sz;
+            });
+            grid.appendChild(btn);
+            if (i === 0) {
+              selectedSize = sz;
+              document.getElementById("selected-size-label").textContent = sz;
+            }
+          });
+        }
+
+        // 8. Key features list
+        const featContainer = document.getElementById("detail-features-container");
+        featContainer.innerHTML = "";
+        currentProduct.features.forEach(feat => {
+          featContainer.innerHTML += `
+            <div class="flex items-center gap-3 py-1 animate-fadeIn">
+              <span class="w-5 h-5 rounded-full bg-gold/10 flex items-center justify-center text-gold flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="text-xs text-muted-foreground font-medium">${feat}</span>
+            </div>
+          `;
+        });
+
+        // 9. Wishlist button state
+        const wishBtn = document.getElementById("wishlist-detail-btn");
+        if (wishBtn) {
+          const updateWishBtnState = () => {
+            const inWish = isInWishlist(currentProduct.id);
+            const svg = wishBtn.querySelector("svg");
+            if (inWish) {
+              wishBtn.classList.add("text-rose-500", "border-rose-100", "bg-rose-50/20");
+              svg.setAttribute("fill", "currentColor");
+            } else {
+              wishBtn.classList.remove("text-rose-500", "border-rose-100", "bg-rose-50/20");
+              svg.setAttribute("fill", "none");
+            }
+          };
+          updateWishBtnState();
+          wishBtn.onclick = () => {
+            toggleWishlist(currentProduct.id);
+            updateWishBtnState();
+          };
+        }
+
+        // 10. Purchase button binding
+        const addCartBtn = document.getElementById("add-to-cart-btn");
+        if (addCartBtn) {
+          addCartBtn.onclick = () => {
+            addToCart(currentProduct.id, detailQty, selectedColor, selectedSize);
+          };
+        }
+
+        // 11. Populate Related Products
+        populateRelatedProducts();
+      }
+
+      // Quantity adjustments
+      const qtyInput = document.getElementById("detail-qty-input");
+      function adjustDetailQty(val) {
+        detailQty += val;
+        if (detailQty < 1) detailQty = 1;
+        if (qtyInput) qtyInput.value = detailQty;
+      }
+
+      // Populate Related Products
+      function populateRelatedProducts() {
+        const grid = document.getElementById("related-products-grid");
+        if (!grid) return;
+
+        const related = PRODUCTS.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 4);
+
+        if (related.length === 0) {
+          grid.innerHTML = `<p class="text-xs text-muted-foreground">No other items in this category.</p>`;
+          return;
+        }
+
+        grid.innerHTML = related.map(p => {
+          const inWish = isInWishlist(p.id);
+          return `
+            <div class="card-premium group flex flex-col relative animate-fadeIn">
+              <!-- Wishlist toggle -->
+              <button onclick="toggleWishlist('${p.id}'); this.querySelector('svg').classList.toggle('text-rose-500'); this.querySelector('svg').classList.toggle('fill-rose-500')" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-card/80 backdrop-blur border border-border flex items-center justify-center text-muted-foreground hover:text-rose-500 transition-colors shadow-sm" aria-label="Add to Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" class="${inWish ? 'text-rose-500 fill-rose-500' : ''}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+
+              <!-- Image container -->
+              <a href="product.html?slug=${p.slug}" class="block aspect-[4/5] bg-muted overflow-hidden relative border-b border-border">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+
+              <!-- Info details -->
+              <div class="p-4 flex-1 flex flex-col justify-between bg-card">
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">${p.categoryName}</p>
+                  <h3 class="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 mt-1">
+                    <a href="product.html?slug=${p.slug}" class="hover:text-gold transition-colors">${p.name}</a>
+                  </h3>
+                </div>
+                <!-- Price & button -->
+                <div class="flex items-center justify-between mt-4 pt-2 border-t border-border/50">
+                  <span class="text-xs sm:text-sm font-bold text-foreground">₹${p.price.toLocaleString("en-IN")}</span>
+                  <button onclick="addToCart('${p.id}')" class="w-8 h-8 rounded-full bg-charcoal text-white hover:bg-gold hover:text-charcoal flex items-center justify-center shadow-soft transition-all duration-300" aria-label="Add to Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function showProductNotFound() {
+        document.getElementById("product-detail-container").innerHTML = `
+          <div class="col-span-full py-16 text-center">
+            <h2 class="font-display text-2xl font-bold">Product not found</h2>
+            <p class="text-xs text-muted-foreground mt-2">The product you are trying to view does not exist or has been removed.</p>
+            <a href="shop.html" class="btn-premium mt-6">Back to Shop</a>
+          </div>
+        `;
+      }
+
+      window.addEventListener("DOMContentLoaded", loadProductDetails);
+    </script>
+  </body>
+</html>

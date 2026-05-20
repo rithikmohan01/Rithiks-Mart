@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Wishlist — Rithik's Mart</title>
+    <meta name="description" content="Manage your saved premium favorite items at Rithik's Premium Mart." />
+    
+    <!-- Tailwind CSS & Custom CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: '#d4af37',
+              charcoal: '#1c1c1c',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <!-- Dynamic Header -->
+    <header id="global-header"></header>
+
+    <!-- Page Title Header -->
+    <section class="border-b border-border bg-card py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[10px] text-gold uppercase tracking-[0.2em] font-semibold mb-1">Curated Favorites</p>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-foreground">My Wishlist</h1>
+      </div>
+    </section>
+
+    <!-- Main Wishlist Catalog -->
+    <section class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <!-- Empty state -->
+      <div id="wishlist-empty-state" class="hidden text-center py-20 animate-fadeIn">
+        <div class="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-muted-foreground mx-auto mb-4 border border-border">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </div>
+        <h2 class="font-display text-xl font-bold">Your wishlist is empty</h2>
+        <p class="text-xs text-muted-foreground mt-1 max-w-xs mx-auto">Discover luxury products and click the heart icon to save them here.</p>
+        <a href="shop.html" class="btn-premium mt-6">Discover Products</a>
+      </div>
+
+      <!-- Active Wishlist Grid -->
+      <div id="wishlist-grid" class="product-grid min-h-[400px]">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- Dynamic Footer -->
+    <footer id="global-footer"></footer>
+
+    <!-- Project JS Layers -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Wishlist page controller -->
+    <script>
+      // Global hook expected by js/cart.js
+      window.renderWishlistPage = function() {
+        const wishlistIds = getWishlist();
+        const emptyState = document.getElementById("wishlist-empty-state");
+        const grid = document.getElementById("wishlist-grid");
+
+        if (wishlistIds.length === 0) {
+          emptyState.classList.remove("hidden");
+          grid.innerHTML = "";
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+
+        // Filter and get full products list matching wishlist
+        const favoritedProducts = PRODUCTS.filter(p => wishlistIds.includes(p.id));
+
+        grid.innerHTML = favoritedProducts.map(p => {
+          return `
+            <div class="card-premium group flex flex-col relative animate-fadeIn">
+              <!-- Delete/Remove from wishlist -->
+              <button onclick="toggleWishlist('${p.id}')" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-card/85 backdrop-blur border border-border flex items-center justify-center text-rose-500 hover:text-rose-600 transition-colors shadow-sm" aria-label="Remove from Wishlist">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+
+              <!-- Image container -->
+              <a href="product.html?slug=${p.slug}" class="block aspect-[4/5] bg-muted overflow-hidden relative border-b border-border">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                ${p.discount ? `<span class="absolute bottom-4 left-4 text-[9px] font-bold tracking-wider uppercase bg-gold text-charcoal px-2.5 py-1 rounded-full">${p.discount}</span>` : ""}
+              </a>
+
+              <!-- Info details -->
+              <div class="p-4 flex-1 flex flex-col justify-between bg-card">
+                <div>
+                  <p class="text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">${p.categoryName}</p>
+                  <h3 class="text-xs sm:text-sm font-semibold text-foreground line-clamp-1 mt-1">
+                    <a href="product.html?slug=${p.slug}" class="hover:text-gold transition-colors">${p.name}</a>
+                  </h3>
+                  <!-- Rating row -->
+                  <div class="flex items-center gap-1 mt-1 text-gold">
+                    <span class="text-xs font-semibold">${p.rating}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <span class="text-[10px] text-muted-foreground font-sans font-medium">(${p.reviewsCount})</span>
+                  </div>
+                </div>
+                <!-- Price & actions -->
+                <div class="flex items-center justify-between mt-4 pt-2 border-t border-border/50">
+                  <div class="flex flex-col">
+                    <span class="text-xs sm:text-sm font-bold text-foreground">₹${p.price.toLocaleString("en-IN")}</span>
+                    ${p.originalPrice ? `<span class="text-[10px] text-muted-foreground line-through">₹${p.originalPrice.toLocaleString("en-IN")}</span>` : ""}
+                  </div>
+                  <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-full bg-charcoal text-white hover:bg-gold hover:text-charcoal text-[10px] font-bold shadow-soft transition-all duration-300 flex items-center gap-1" aria-label="Add to Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    Add Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.addEventListener("DOMContentLoaded", renderWishlistPage);
+    </script>
+  </body>
+</html>
